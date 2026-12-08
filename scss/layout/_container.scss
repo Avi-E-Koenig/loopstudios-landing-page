@@ -1,0 +1,22 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// SMACSS layout: the l- prefix marks classes that only place things on the page.
+// Content is 1110px wide in the 1440 frame, with 24 / 80 / 40px gutters below that.
+// Gutters are px, not rem: at 200% text size rem gutters would double and
+// squeeze the content on a 320px screen.
+.l-container {
+  --gutter: 24px;
+  --max-width: 69.375rem; // 1110px
+
+  width: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+
+  @include mq(tablet) {
+    --gutter: 80px;
+  }
+
+  @include mq(desktop) {
+    --gutter: 40px;
+  }
+}

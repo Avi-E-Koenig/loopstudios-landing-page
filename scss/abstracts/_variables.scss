@@ -1,0 +1,29 @@
+// Design tokens from the Figma variables panel and style-guide.md.
+// Sass variables: compile-time constants only (nothing here changes at runtime).
+$white: #fff;
+$black: #000;
+$grey-200: #d8d8d8; // image placeholder while it loads
+$grey-600: #767676; // About text: the design's 50% black is 3.95:1, this is 4.54:1
+$grey-400: #808080; // footer copyright: 50% white on black, 5.32:1
+
+$font-heading: 'Josefin Sans', sans-serif;
+$font-body: 'Alata', sans-serif;
+$light: 300;
+$regular: 400;
+
+// Figma spacing variables 100–1000
+$space-100: 0.5rem; // 8px
+$space-200: 1rem; // 16px
+$space-300: 1.5rem; // 24px
+$space-400: 2rem; // 32px
+$space-500: 2.5rem; // 40px
+$space-600: 3rem; // 48px
+$space-800: 4rem; // 64px
+$space-1000: 5rem; // 80px
+
+// Breakpoints follow the Figma frames: 375 mobile, 768 tablet, 1440 desktop.
+// Desktop starts at 1024px: the 4-column grid and inline nav fit from there.
+$breakpoints: (
+  tablet: 48em,
+  desktop: 64em,
+);

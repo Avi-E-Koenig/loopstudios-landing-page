@@ -1,0 +1,18 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Mobile-first media query: @include mq(tablet) { … }
+@mixin mq($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Text presets from the Figma design system (Text Preset 1–7)
+@mixin heading($size) {
+  font-family: $font-heading;
+  font-size: $size;
+  font-weight: $light;
+  line-height: 1;
+  text-transform: uppercase;
+}

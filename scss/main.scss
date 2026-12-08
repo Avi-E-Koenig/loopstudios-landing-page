@@ -1,0 +1,6 @@
+// SMACSS: base → layout → modules → state. The @use order is the cascade order.
+// abstracts/ holds Sass-only variables and mixins and outputs no CSS.
+@use 'base/fonts';
+@use 'base/reset';
+@use 'base/base';
+@use 'layout/container';
