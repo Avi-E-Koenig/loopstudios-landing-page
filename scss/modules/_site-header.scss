@@ -1,0 +1,19 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Logo + navigation row at the top of the hero
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-400;
+
+  &__logo img {
+    width: 9rem; // 144px
+    height: auto;
+
+    @include mq(tablet) {
+      width: 12rem; // 192px
+    }
+  }
+}

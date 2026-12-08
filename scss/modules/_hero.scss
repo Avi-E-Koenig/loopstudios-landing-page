@@ -1,0 +1,46 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Hero image is decorative, so it is a CSS background (no alt text needed).
+// The 40% black layer is in the Figma file; it also keeps the white text readable.
+// Tablet and desktop share the wide image: the portrait one crops badly at 768px.
+.hero {
+  --shade: linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%));
+
+  min-height: 40.625rem; // 650px in every frame
+  color: $white;
+  background:
+    var(--shade),
+    url('../../images/mobile/image-hero.jpg') center / cover no-repeat;
+  background-color: $black;
+
+  @include mq(tablet) {
+    background-image: var(--shade), url('../../images/desktop/image-hero.jpg');
+  }
+
+  &__inner {
+    padding-block: $space-500 $space-800;
+
+    @include mq(tablet) {
+      padding-top: $space-800;
+    }
+  }
+
+  // Bordered box: 327 / 608 / 650px wide in the frames, text wraps inside it.
+  // The top margin keeps the box top at y≈226 in every frame.
+  &__title {
+    @include heading(2.5rem); // Text Preset 3, 40px
+
+    max-width: 40.625rem; // 650px
+    margin-top: 10.1875rem; // 163px
+    padding: $space-200 22px; // + 2px border; px sides keep room for 200% text
+    border: 2px solid $white;
+
+    @include mq(tablet) {
+      @include heading(4.5rem); // Text Preset 1, 72px
+
+      margin-top: 8.125rem; // 130px
+      padding: 1.8125rem 38px; // 29 / 38px + 2px border
+    }
+  }
+}

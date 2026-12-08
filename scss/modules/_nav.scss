@@ -1,0 +1,21 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Inline navigation from the desktop frame. Below desktop it sits behind the
+// menu button (modules/menu).
+.nav {
+  display: none;
+
+  @include mq(desktop) {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    gap: $space-400;
+  }
+
+  &__link {
+    color: $white;
+  }
+}
