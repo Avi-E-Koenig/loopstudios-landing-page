@@ -15,3 +15,6 @@
 @use 'modules/social';
 @use 'modules/site-footer';
 @use 'modules/attribution';
+@use 'modules/menu-toggle';
+@use 'state/menu';
+@use 'state/visually-hidden';

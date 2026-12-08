@@ -1,0 +1,43 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// SMACSS state: the open mobile menu. The header becomes a full-screen black
+// layer; logo and button keep the positions they had in the hero.
+.site-header.is-open {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  align-content: flex-start;
+  row-gap: 0; // the nav's top margin alone sets its distance from the logo row
+  overflow-y: auto; // short landscape phones: the links scroll inside the menu
+  overscroll-behavior: contain;
+  padding: $space-500 var(--gutter);
+  background-color: $black;
+
+  @include mq(tablet) {
+    padding-top: $space-800;
+  }
+
+  .nav {
+    display: block;
+    margin-top: 9.9375rem; // 159px: links start 183px below the header top
+
+    @include mq(tablet) {
+      margin-top: 7.9375rem; // 127px
+    }
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: $space-300;
+  }
+
+  .nav__link {
+    @include heading(1.5rem); // Text Preset 5, 24px
+  }
+}
+
+// The page behind the menu must not scroll
+html:has(.site-header.is-open) {
+  overflow: hidden;
+}

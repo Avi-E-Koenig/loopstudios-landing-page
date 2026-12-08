@@ -1,18 +1,28 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-// Inline navigation from the desktop frame. Below desktop it sits behind the
-// menu button (modules/menu).
+// Inline navigation from the desktop frame.
+// Below desktop, with JS, it hides behind the menu button and opens as a
+// full-screen list (state/_menu.scss). Without JS it stays visible and wraps.
 .nav {
-  display: none;
+  flex-basis: 100%;
 
   @include mq(desktop) {
-    display: block;
+    flex-basis: auto;
+  }
+
+  .js & {
+    display: none;
+
+    @include mq(desktop) {
+      display: block;
+    }
   }
 
   &__list {
     display: flex;
-    gap: $space-400;
+    flex-wrap: wrap;
+    gap: $space-200 $space-400;
   }
 
   &__link {

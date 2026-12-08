@@ -5,6 +5,7 @@
 .site-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap; // no-JS fallback: the nav wraps onto its own line
   justify-content: space-between;
   gap: $space-400;
 

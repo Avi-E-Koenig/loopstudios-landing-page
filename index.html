@@ -24,6 +24,11 @@
       crossorigin
     />
     <link rel="stylesheet" href="./build/css/main.css" />
+    <!-- Flags JS before first paint, so the no-JS nav fallback never flashes -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="module" src="./build/js/menu.js"></script>
 
     <title>Frontend Mentor | Loopstudios landing page</title>
   </head>
@@ -34,6 +39,29 @@
           <a class="site-header__logo" href="./">
             <img src="./images/logo.svg" alt="Loopstudios home" width="192" height="32" />
           </a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            hidden
+          >
+            <span class="is-visually-hidden">Menu</span>
+            <img
+              class="menu-toggle__open"
+              src="./images/icon-hamburger.svg"
+              alt=""
+              width="24"
+              height="16"
+            />
+            <img
+              class="menu-toggle__close"
+              src="./images/icon-close.svg"
+              alt=""
+              width="20"
+              height="20"
+            />
+          </button>
           <nav class="nav" id="primary-nav" aria-label="Primary">
             <ul class="nav__list" role="list">
               <li><a class="nav__link" href="#">About</a></li>

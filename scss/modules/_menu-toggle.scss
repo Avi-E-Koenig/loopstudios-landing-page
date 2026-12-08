@@ -1,0 +1,21 @@
+@use '../abstracts/mixins' as *;
+
+// Hamburger / close button. The visible icon follows aria-expanded, so the
+// button's state and its look can't drift apart.
+.menu-toggle {
+  @include mq(desktop) {
+    display: none;
+  }
+
+  img {
+    @include mq(tablet) {
+      width: 2rem; // 32px hamburger in the tablet frame
+      height: auto;
+    }
+  }
+
+  &[aria-expanded='true'] &__open,
+  &[aria-expanded='false'] &__close {
+    display: none;
+  }
+}
