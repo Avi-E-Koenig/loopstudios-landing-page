@@ -1,0 +1,64 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// The image fills the card behind the title (z-index -1 inside the card's own
+// stacking context), and the title sits at the bottom of the grid.
+// The link wraps only the title text, and its ::after stretches over the whole
+// card, so the card is one click target and screen readers hear just the title.
+.creation-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 7.5rem; // 120px
+  color: $white;
+  background-color: $grey-200; // placeholder while the image loads
+
+  @include mq(desktop) {
+    height: 28.125rem; // 450px
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    // Figma's dark gradient behind the title: from the left on the short
+    // mobile cards, from the bottom on the tall desktop ones
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgb(0 0 0 / 60%), transparent 73.39%);
+
+      @include mq(desktop) {
+        background: linear-gradient(transparent 28.89%, rgb(0 0 0 / 60%));
+      }
+    }
+  }
+
+  // Left inset is a share of the card width in Figma: 20/327, 37/608, 40/256px
+  &__title {
+    @include heading(1.5rem); // Text Preset 5, 24px
+
+    align-self: end;
+    padding: 0 6.12% 1.25rem; // bottom 20px
+
+    @include mq(desktop) {
+      @include heading(2rem); // Text Preset 4, 32px
+
+      padding: 0 15.63% $space-400; // bottom 32px
+    }
+  }
+
+  &__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}

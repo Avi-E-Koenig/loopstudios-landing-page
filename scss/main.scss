@@ -4,7 +4,11 @@
 @use 'base/reset';
 @use 'base/base';
 @use 'layout/container';
+@use 'layout/main';
 @use 'modules/site-header';
 @use 'modules/nav';
 @use 'modules/hero';
 @use 'modules/about';
+@use 'modules/button';
+@use 'modules/creations';
+@use 'modules/creation-card';

@@ -1,0 +1,17 @@
+@use '../abstracts/variables' as *;
+
+// "See all": 157×40px outline button, Text Preset 7
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9.8125rem; // 157px
+  max-width: 100%; // never wider than a 320px screen at 200% text
+  height: 2.5rem; // 40px
+  padding-inline-start: 0.3125rem; // offsets the trailing letter-spacing so the text centres
+  font-size: 0.875rem; // 14px
+  line-height: 1;
+  letter-spacing: 0.3125rem; // 5px
+  text-transform: uppercase;
+  border: 1px solid $black;
+}

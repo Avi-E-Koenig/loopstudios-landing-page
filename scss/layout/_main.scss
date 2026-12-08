@@ -1,0 +1,10 @@
+@use '../abstracts/mixins' as *;
+
+// Major layout area: the gap between the last section and the footer
+main {
+  padding-bottom: 6rem; // 96px
+
+  @include mq(desktop) {
+    padding-bottom: 11.375rem; // 182px
+  }
+}
