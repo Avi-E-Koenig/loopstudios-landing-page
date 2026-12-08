@@ -1,0 +1,12 @@
+@use '../abstracts/variables' as *;
+
+// Four 24px icons, 16px apart. The <img> alt text names each link.
+.social {
+  display: flex;
+  align-items: center;
+  gap: $space-200;
+
+  &__link {
+    display: block;
+  }
+}

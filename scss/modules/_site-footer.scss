@@ -1,0 +1,77 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Mobile: one centred column. Tablet and desktop: a 2×2 grid with logo and
+// social icons on the top row, links and copyright on the bottom row.
+.site-footer {
+  color: $white;
+  background-color: $black;
+
+  &__inner {
+    display: grid;
+    grid-template-areas:
+      'logo'
+      'nav'
+      'social'
+      'copyright';
+    justify-items: center;
+    gap: $space-500 0;
+    padding-block: 3.5rem; // 56px
+    text-align: center;
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'logo social'
+        'nav copyright';
+      place-items: center start;
+      gap: $space-300 $space-200;
+      padding-block: 2.75rem; // 44px
+      text-align: start;
+    }
+
+    @include mq(desktop) {
+      padding-block: 2.8125rem $space-400; // 45 / 32px
+    }
+  }
+
+  &__logo {
+    grid-area: logo;
+  }
+
+  &__nav {
+    grid-area: nav;
+  }
+
+  .social {
+    grid-area: social;
+
+    @include mq(tablet) {
+      justify-self: end;
+    }
+  }
+
+  // The social row sits 40px under the links on mobile, the copyright only 16px under the icons
+  &__copyright {
+    grid-area: copyright;
+    margin-top: -1.5rem;
+    color: $grey-400;
+
+    @include mq(tablet) {
+      margin-top: 0;
+    }
+  }
+}
+
+.footer-nav {
+  display: grid;
+  gap: $space-200;
+
+  @include mq(tablet) {
+    display: flex;
+  }
+
+  @include mq(desktop) {
+    gap: $space-400;
+  }
+}

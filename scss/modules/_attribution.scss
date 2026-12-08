@@ -1,0 +1,15 @@
+@use '../abstracts/variables' as *;
+
+.attribution {
+  padding: 0 $space-200 $space-200;
+  font-size: 0.6875rem; // 11px
+  line-height: 1.5;
+  color: $grey-400;
+  text-align: center;
+
+  a {
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
