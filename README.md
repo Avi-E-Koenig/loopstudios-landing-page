@@ -1,107 +1,152 @@
-# Frontend Mentor - Loopstudios landing page
+# Frontend Mentor - Loopstudios landing page solution
 
-![Design preview for the Loopstudios landing page coding challenge](preview.jpg)
+This is a solution to the [Loopstudios landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/loopstudios-landing-page-N88J5Onjw). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [How the CSS is organised: BEM names in a SMACSS file split](#how-the-css-is-organised-bem-names-in-a-smacss-file-split)
+  - [Layout with CSS Grid](#layout-with-css-grid)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML and CSS and a basic understanding of JavaScript.**
+A landing page for a VR studio: a hero with a full-screen mobile menu, an About section whose text box cuts into its image, and a gallery of eight creations that turn pale on hover. Built for Frontend Mentor's Advanced CSS techniques path, to practise Sass with a CSS methodology: BEM class names in a SMACSS file structure.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this landing page and get it looking as close to the design as possible.
-
-This challenge focuses mostly on HTML & CSS. There's a tiny bit of JS included for the mobile navigation toggle. But you could also choose to do this without JS!
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
 - See hover states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The Loopstudios page at desktop width: hero, About section, creations grid and footer](./screenshot.jpg)
 
-## Where to find everything
+<img src="./screenshot-mobile.jpg" alt="The Loopstudios page on a 375px phone" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/loopstudios-landing-page](https://github.com/Avi-E-Koenig/loopstudios-landing-page)
+- Live Site URL: [avi-e-koenig.github.io/loopstudios-landing-page](https://avi-e-koenig.github.io/loopstudios-landing-page/)
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+Colours, type, spacing, the hero's dark layer and the card gradients come from the Figma file. The Figma file has a tablet frame (768px) as well as mobile (375px) and desktop (1440px), so the page has three layouts. Sections were measured against those frames: the hero box, the About text box, the creations grid and the footer sit at their designed offsets.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5: a `<header>` with the `<h1>`, `<main>` with two labelled `<section>`s, a `<footer>`
+- Sass modules (`@use`, no `@import`): variables, a breakpoint mixin and a hover-bar mixin
+- CSS Grid for every two-dimensional layout, Flexbox for the rows of links
+- TypeScript for the mobile menu (one small module, compiled with `tsc`)
+- Stylelint (`stylelint-config-standard-scss`) and Prettier
+- Alata 400 and Josefin Sans 300, self-hosted (SIL OFL, from Fontsource)
+- GitHub Actions to build and deploy to GitHub Pages
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+The compiled CSS and JS go to `build/`, which the supplied `.gitignore` ignores, so build it first:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```bash
+npm ci
+npm run build
+npm run lint:css
+npm run serve
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### How the CSS is organised: BEM names in a SMACSS file split
 
-## Building your project
+BEM names the classes (`creation-card__title`, `site-footer__copyright`); SMACSS decides which file a rule lives in. `scss/main.scss` loads the categories in cascade order:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```scss
+@use 'base/fonts';
+@use 'base/reset';
+@use 'base/base';
+@use 'layout/container';
+@use 'layout/main';
+@use 'modules/site-header';
+// …one partial per module…
+@use 'modules/menu-toggle';
+@use 'state/menu';
+@use 'state/visually-hidden';
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- **abstracts/** holds Sass-only code: the Figma tokens as variables, the `mq()` breakpoint mixin, the `heading()` type-preset mixin and the `hover-bar` mixin. It outputs no CSS of its own.
+- **base/** styles bare elements only: fonts, reset, body text, links, headings and the one site-wide `:focus-visible` ring. No classes.
+- **layout/** places things on the page. SMACSS marks layout classes with an `l-` prefix: `.l-container` sets the content width and gutters, so any module can sit inside it.
+- **modules/** has one partial per BEM block: `hero`, `about`, `creations`, `creation-card`, `button`, `nav`, `site-footer`, `social`, and so on.
+- **state/** holds the `is-` classes, which JavaScript or the page toggles: `.site-header.is-open` turns the header into the full-screen menu, and `.is-visually-hidden` hides the menu button's text from sight but not from screen readers.
 
-## Deploying your project
+Sass variables hold values that never change at runtime (colours, spacing, breakpoints). The two values that do vary by breakpoint, the container's `--gutter` and `--max-width`, are custom properties, so `.creations` can widen the container to 1120px on desktop without a new class.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Layout with CSS Grid
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **About, desktop:** a three-column grid, `570fr 161fr 380fr`. The image spans columns 1–2, the text box spans columns 2–3, and both sit in row 1, so they overlap in the middle column. The text box has a white background, so it cuts into the image's corner with no absolute positioning.
+- **Creations:** grid areas move the "See all" button. Mobile and tablet stack `title / list / button`; desktop puts `title button` on one row and the 4×2 card grid below. The HTML order stays heading → button → list everywhere, so keyboard order doesn't change with the layout.
+- **Creation cards:** each card is a one-cell grid. The image fills the card behind the title (`z-index: -1` inside the card's own stacking context, from `isolation: isolate`), and the title aligns to the bottom of the cell.
+- **Footer:** one grid that is a centred column on mobile and a 2×2 layout (logo | icons, links | copyright) from tablet up.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### Decisions the design left open
 
-## Create a custom `README.md`
+- **About text colour.** The design's 50% black is #808080 on white, 3.95:1, below WCAG AA for 15px text. I used #767676 (4.54:1), which looks the same.
+- **Breakpoints.** 48em follows the tablet frame. Desktop starts at 64em (1024px) rather than 1440px, because the inline nav and the four-column grid already fit there.
+- **Cards are links on their titles.** Each title is a link, and its `::after` stretches over the whole card, so the whole card is clickable but a screen reader hears just "Deep earth, link". The images are decorative (`alt=""`); the About image has real alt text.
+- **Card titles break with `<br />`.** Every title in the design breaks after its first word or two ("From up / above VR"). No width rule gives that for all eight titles, so the break is in the markup.
+- **The mobile menu is a disclosure.** One `<button>` with `aria-expanded` and `aria-controls`; its visible icon (hamburger or close) follows `aria-expanded` in CSS, so state and look can't drift apart. While it is open, the rest of the page is `inert` (Tab stays in the menu), Escape closes it and returns focus to the button, and the menu scrolls on short landscape phones.
+- **Without JavaScript the nav stays visible** and wraps under the logo. A one-line inline script adds a `js` class before the first paint, so phones never see the fallback flash.
+- **Focus matches hover.** The design only shows hover. Keyboard focus gets the same look (underline bar, black button, pale card) plus one focus ring in `currentcolor`, so it is white on the dark hero and footer and black on the white sections.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### What I learned
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+**SMACSS and BEM answer different questions.** BEM gives a class its name; SMACSS gives a rule its file. Together they meant I never had to think about where something went: a rule for `.site-header.is-open` is state, so it goes in `state/`, even though `.site-header` itself is a module.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+**Grid overlap beats absolute positioning for the About section.** Putting two grid items in the same row and overlapping columns gives the cut-out effect while both stay in normal flow, so the section's height still comes from its content.
 
-## Submitting your solution
+**Hover and focus share one mixin.** The underline bar under the nav, the footer links and the social icons is one `hover-bar` mixin, which draws the bar for `:hover` and `:focus-visible` together, so the two can't get out of step.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+### What tripped me up
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- **The card images covered their own links on mobile.** The cards are 120px tall there, but each image was taller and spilled into the cards below it, so a click on a title could land on the next card's image. Hit-testing every link at every width showed it. The image now sits absolutely in its card, behind the title.
+- **rem gutters broke 200% text size.** With a 32px browser font, 1.5rem gutters and box padding doubled and left the hero title 132px of room on a 320px screen. Horizontal gutters and insets are now px; font sizes stay rem. Long uppercase words like "EXPERIENCES" can also hyphenate now.
+- **A percentage width collapsed the "See all" button.** `width: min(100%, 157px)` was meant to cap it on tiny screens, but in an `auto`-sized grid column the percentage has nothing to resolve against. `width: 157px; max-width: 100%` does what I meant.
+- **Safari kept the gallery too wide after a resize.** Widening the window across 1024px in WebKit left the four desktop columns at 299px each, so the page scrolled 305px sideways; a fresh load at the same width was fine. `repeat(4, 1fr)` gives each column an `auto` minimum, and WebKit kept a stale min-content size from the mobile layout. `repeat(4, minmax(0, 1fr))` removes that minimum, and the cards are now 212px at 1024px and 256px at 1440px in all three engines.
 
-## Sharing your solution
+### Checks
 
-There are multiple places you can share your solution:
+- Every plain text colour passes WCAG AA. Text over photos was measured pixel by pixel behind the glyphs: all of it is large text (24px and up), and at the 5th-percentile background pixel the lowest ratio is 3.03:1 (white "The curiosity" on its mobile card, which uses Figma's 60% gradient); the threshold for large text is 3:1. The 15px nav links over the hero are at least 6.6:1.
+- Keyboard only: Tab reaches the logo, the nav or menu button, "See all", each card and every footer link, each with its hover look plus the focus ring. The mobile menu opens with Enter, keeps Tab inside it, and closes with Escape, in Chromium, Firefox and WebKit.
+- axe-core (WCAG 2.2 A/AA and best practices): no violations, with the menu closed and open.
+- A sweep from 320px to 1440px in Chromium, Firefox and WebKit, with landscape phones, 200% and 400% zoom and 20px and 32px root fonts, with the menu closed and open: no sideways scroll and no covered links.
+- html-validate and Stylelint: no errors.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Continued development
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+- Add transitions to the hover states, behind `prefers-reduced-motion`, when the path reaches its animations article.
+- Try CSS cascade layers (`@layer base, layout, modules, state`) so the SMACSS order is enforced by the browser, not just by the `@use` order.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### AI Collaboration
 
-## Got feedback for us?
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+- I chose Sass with BEM and SMACSS, the three breakpoints and the About text colour. Claude read the values from the Figma file and drafted the markup, Sass, the menu script and this README.
+- Scripted checks compared the build with the design, ran axe-core and html-validate, measured contrast over the photos, and swept screen sizes, zoom and text size in three browser engines.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+## Author
 
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
