@@ -26,6 +26,8 @@
   }
 
   &__link {
+    @include hover-bar;
+
     color: $white;
   }
 }

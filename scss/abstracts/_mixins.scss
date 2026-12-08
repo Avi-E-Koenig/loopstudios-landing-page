@@ -16,3 +16,28 @@
   line-height: 1;
   text-transform: uppercase;
 }
+
+// Hover/focus marker from the active-states design: a 24×2px bar centred
+// 8px below the link. Used by the header nav, footer nav and social icons.
+// The bar is always there and only its opacity changes, so nothing shifts.
+@mixin hover-bar {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    width: 1.5rem;
+    height: 2px;
+    background-color: currentcolor;
+    opacity: 0;
+    translate: -50% 0;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+  }
+}

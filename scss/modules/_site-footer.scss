@@ -74,4 +74,8 @@
   @include mq(desktop) {
     gap: $space-400;
   }
+
+  &__link {
+    @include hover-bar;
+  }
 }

@@ -61,4 +61,25 @@
     position: absolute;
     inset: 0;
   }
+
+  // Active state from the design: a 75% white layer and black title.
+  // Keyboard focus gets the same look plus the ring, drawn on the whole card
+  // because the link itself only wraps the title text.
+  &:hover,
+  &:has(&__link:focus-visible) {
+    color: $black;
+
+    .creation-card__media::after {
+      background: rgb(255 255 255 / 75%);
+    }
+  }
+
+  &:has(&__link:focus-visible) {
+    outline: 2px solid $black;
+    outline-offset: 4px;
+  }
+
+  &__link:focus-visible {
+    outline: none;
+  }
 }

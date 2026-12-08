@@ -25,3 +25,10 @@ h3 {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+
+// One keyboard focus ring for the whole page; currentcolor keeps it
+// white on the dark hero and footer, black on the white sections
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}

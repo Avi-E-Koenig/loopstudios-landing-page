@@ -1,4 +1,5 @@
 @use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
 
 // Four 24px icons, 16px apart. The <img> alt text names each link.
 .social {
@@ -7,6 +8,8 @@
   gap: $space-200;
 
   &__link {
-    display: block;
+    @include hover-bar;
+
+    color: $white; // bar colour
   }
 }

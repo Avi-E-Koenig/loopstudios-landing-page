@@ -14,4 +14,10 @@
   letter-spacing: 0.3125rem; // 5px
   text-transform: uppercase;
   border: 1px solid $black;
+
+  &:hover,
+  &:focus-visible {
+    color: $white;
+    background-color: $black;
+  }
 }
