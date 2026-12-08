@@ -15,7 +15,8 @@ picture {
   max-width: 100%;
 }
 
-ul[role='list'] {
+// Every list on this page is a nav, social or card list, never bullets
+ul {
   list-style: none;
 }
 
