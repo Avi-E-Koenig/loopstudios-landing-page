@@ -1,0 +1,70 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Mobile and tablet: image above centred text.
+// Desktop: a 3-column grid puts the image in columns 1–2 and the text box in
+// columns 2–3. They overlap in column 2, and the text box's white background
+// covers the image's bottom-right corner (Figma: image 731px, text box from x=570).
+.about {
+  display: grid;
+  gap: $space-600;
+  margin-top: 6rem; // 96px
+  text-align: center;
+
+  @include mq(desktop) {
+    grid-template-columns: 570fr 161fr 380fr;
+    gap: 0;
+    margin-top: 10rem; // 160px
+    text-align: start;
+  }
+
+  &__media {
+    @include mq(desktop) {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+
+      @include mq(tablet) {
+        height: 17.75rem; // 284px: the tablet frame crops the mobile image
+      }
+
+      @include mq(desktop) {
+        height: 31.25rem; // 500px
+      }
+    }
+  }
+
+  &__text {
+    display: grid;
+    gap: $space-200;
+    padding-inline: 24px; // px: see layout/_container.scss
+
+    @include mq(tablet) {
+      gap: $space-300;
+      padding-inline: 0;
+    }
+
+    @include mq(desktop) {
+      grid-area: 1 / 2 / 2 / 4;
+      align-self: end;
+      padding: 6rem 0 0 6rem; // 96px: text is 445px wide inside a 541px box
+      background-color: $white;
+    }
+  }
+
+  &__title {
+    @include heading(2rem); // Text Preset 4, 32px
+
+    @include mq(tablet) {
+      @include heading(3rem); // Text Preset 2, 48px
+    }
+  }
+
+  &__body {
+    color: $grey-600;
+  }
+}
