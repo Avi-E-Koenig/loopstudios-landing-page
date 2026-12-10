@@ -40,7 +40,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Loopstudios landing page with Sass, BEM + SMACSS and CSS Grid](https://www.frontendmentor.io/solutions/loopstudios-landing-page-with-sass-bem-smacss-and-css-grid-3liued9033)
 - Repository URL: [github.com/Avi-E-Koenig/loopstudios-landing-page](https://github.com/Avi-E-Koenig/loopstudios-landing-page)
 - Live Site URL: [avi-e-koenig.github.io/loopstudios-landing-page](https://avi-e-koenig.github.io/loopstudios-landing-page/)
 
