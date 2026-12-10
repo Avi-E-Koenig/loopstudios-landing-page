@@ -83,14 +83,15 @@ BEM names the classes (`creation-card__title`, `site-footer__copyright`); SMACSS
 // …one partial per module…
 @use 'modules/menu-toggle';
 @use 'state/menu';
-@use 'state/visually-hidden';
+@use 'utilities/visually-hidden';
 ```
 
 - **abstracts/** holds Sass-only code: the Figma tokens as variables, the `mq()` breakpoint mixin, the `heading()` type-preset mixin and the `hover-bar` mixin. It outputs no CSS of its own.
 - **base/** styles bare elements only: fonts, reset, body text, links, headings and the one site-wide `:focus-visible` ring. No classes.
 - **layout/** places things on the page. SMACSS marks layout classes with an `l-` prefix: `.l-container` sets the content width and gutters, so any module can sit inside it.
 - **modules/** has one partial per BEM block: `hero`, `about`, `creations`, `creation-card`, `button`, `nav`, `site-footer`, `social`, and so on.
-- **state/** holds the `is-` classes, which JavaScript or the page toggles: `.site-header.is-open` turns the header into the full-screen menu, and `.is-visually-hidden` hides the menu button's text from sight but not from screen readers.
+- **state/** holds the `is-` classes, which JavaScript or the page toggles: `.site-header.is-open` turns the header into the full-screen menu.
+- **utilities/** is outside SMACSS's five categories: one single-purpose helper, `.u-visually-hidden`, which hides the menu button's text from sight but not from screen readers. It is a tool, not a state, so it gets its own `u-` prefix (like layout's `l-`) and loads last.
 
 Sass variables hold values that never change at runtime (colours, spacing, breakpoints). The two values that do vary by breakpoint, the container's `--gutter` and `--max-width`, are custom properties, so `.creations` can widen the container to 1120px on desktop without a new class.
 
